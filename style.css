@@ -1,0 +1,158 @@
+/* ─── Font ─────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Archia';
+  src: url('./assets/fonts/archia-regular-webfont.woff2') format('woff2'),
+       url('./assets/fonts/archia-regular-webfont.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Reset & Root ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --yellow: #f5e642;
+  --margin: clamp(2.1rem, 6vw, 4.2rem);
+  --margin2: clamp(3.5rem, 10vw, 7rem);
+  --font-size-link: 1.6rem;
+  --line-height: 1.65;
+  --transition: 0.25s ease;
+}
+
+/* ─── Base ─────────────────────────────────────────────── */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Archia', 'DM Mono', 'Courier New', monospace;
+  font-weight: 400;
+  background: #000;
+}
+
+/* ─── Scene ────────────────────────────────────────────── */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+}
+
+/* ─── Background Image ──────────────────────────────────── */
+.scene__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ─── Link Blocks ───────────────────────────────────────── */
+.links {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  list-style: none;
+  z-index: 10;
+}
+
+.links--top-left {
+  top: var(--margin2);
+  left: var(--margin);
+}
+
+.links--bottom-left {
+  bottom: var(--margin2);
+  left: var(--margin);
+}
+
+.links--bottom-right {
+  bottom: var(--margin2);
+  right: var(--margin);
+  align-items: flex-end;
+}
+
+/* ─── Mobile: all blocks stacked top-left ───────────────── */
+@media (max-width: 767px) {
+  .links--top-left,
+  .links--bottom-left,
+  .links--bottom-right {
+    position: static;
+    align-items: flex-start;
+  }
+
+  .links--bottom-right .link::after {
+    left: 0;
+    right: auto;
+  }
+
+  .scene {
+    align-content: start;
+    padding: 2rem;
+    gap: 1.25rem;
+  }
+
+  .scene__bg {
+    position: fixed;
+  }
+}
+
+/* ─── Links ─────────────────────────────────────────────── */
+.link {
+  display: inline;
+  color: var(--yellow);
+  text-decoration: none;
+  font-family: 'Archia', 'DM Mono', 'Courier New', monospace;
+  font-size: var(--font-size-link);
+  text-transform: uppercase;
+  line-height: var(--line-height);
+  position: relative;
+
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0;
+  height: 1px;
+  background: var(--yellow);
+}
+
+.links--bottom-right .link::after {
+  left: auto;
+  right: 0;
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+  width: calc(100% - 0.08em);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 4px;
+  border-radius: 1px;
+}
+
+.title {
+  display: inline;
+  color: var(--yellow);
+  text-decoration: none;
+  font-family: 'Archia', 'DM Mono', 'Courier New', monospace;
+  font-size: var(--font-size-link);
+  letter-spacing: 0.08em;
+  line-height: var(--line-height);
+  position: relative;
+  padding-bottom: 1rem;
+}
