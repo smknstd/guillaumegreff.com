@@ -10,11 +10,25 @@
 
   <main class="scene" role="main">
 
-    <img
-      src="./assets/background.jpg"
-      alt="background image"
-      class="scene__bg"
-    />
+    <picture>
+      <source
+              srcset="
+      ./assets/background-small.jpg   768w,
+      ./assets/background-medium.jpg 1280w,
+      ./assets/background-large.jpg  1920w,
+      ./assets/background-2x.jpg     2560w
+    "
+              sizes="100vw"
+              type="image/jpeg"
+      />
+      <img
+              src="./assets/background-large.jpg"
+              alt="background image"
+              class="scene__bg"
+              loading="eager"
+              decoding="async"
+      />
+    </picture>
 
     <!-- Top-left links -->
     <nav class="links links--top-left" aria-label="Primary navigation">
